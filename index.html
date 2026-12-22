@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Projects Slider</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="slider">
+    <!-- Ссылки-навигация сверху (справа) -->
+    <nav class="slider__links" id="sliderLinks" aria-label="Project navigation"></nav>
+
+    <!-- Двухколоночная сетка: текст слева, фото справа -->
+    <div class="slider__grid">
+        <div class="slider__left">
+            <h2 class="slider__section-title">
+                <span class="slider__title-text">Completed Projects</span>
+                <span class="slider__title-line"></span>
+            </h2>
+
+            <p class="slider__description">
+                Only a small part of the work performed by our company is presented
+                on the site. For 14 years on in the construction market we have made
+                happy more than 1000 families
+            </p>
+
+            <div class="slider__info">
+                <div class="slider__field">
+                    <span class="slider__label">City:</span>
+                    <span class="slider__value" id="cityValue"></span>
+                </div>
+                <div class="slider__field">
+                    <span class="slider__label">Apartment area:</span>
+                    <span class="slider__value" id="areaValue"></span>
+                </div>
+                <div class="slider__field">
+                    <span class="slider__label">Repair time:</span>
+                    <span class="slider__value" id="timeValue"></span>
+                </div>
+                <div class="slider__field">
+                    <span class="slider__label">Repair cost:</span>
+                    <span class="slider__value" id="costValue"></span>
+                </div>
+            </div>
+
+            <div class="slider__controls">
+                <button class="slider__arrow slider__arrow--prev" id="prevBtn" aria-label="Previous slide">
+                    <span class="arrow-head">&#8592;</span><span class="arrow-line"></span>
+                </button>
+                <div class="slider__dots" id="sliderDots" role="tablist" aria-label="Slides"></div>
+                <button class="slider__arrow slider__arrow--next" id="nextBtn" aria-label="Next slide">
+                    <span class="arrow-line"></span><span class="arrow-head">&#8594;</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="slider__media">
+            <img id="sliderImage" class="slider__image" src="" alt="Project photo">
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

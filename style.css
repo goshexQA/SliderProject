@@ -1,0 +1,192 @@
+:root {
+    --gold: #c8a165;
+    --bg: #000000;
+    --text: #ffffff;
+    --muted: #7d7d7d;
+    --font-serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Arial', 'Helvetica', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-serif);
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.slider { width: 100%; max-width: 1200px; }
+
+/* ===== Ссылки сверху, по правому краю ===== */
+.slider__links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+}
+
+.slider__link {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    color: var(--muted);
+    padding-bottom: 6px;
+    border-bottom: 1px solid transparent;
+    transition: color .3s ease, border-color .3s ease;
+    cursor: pointer;
+}
+
+.slider__link:hover { color: var(--gold); }
+
+.slider__link--active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+/* ===== Двухколоночная сетка ===== */
+.slider__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* ===== Левая колонка ===== */
+.slider__section-title {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 26px;
+}
+
+.slider__title-text {
+    font-size: 34px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    max-width: 190px;
+    line-height: 1.2;
+}
+
+.slider__title-line {
+    flex: 0 0 80px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 12px;
+}
+
+.slider__description {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 420px;
+    margin-bottom: 44px;
+}
+
+/* ===== Характеристики ===== */
+.slider__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 40px;
+    margin-bottom: 50px;
+    max-width: 440px;
+}
+
+.slider__field { display: flex; flex-direction: column; gap: 10px; }
+
+.slider__label {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.slider__value {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.slider__controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.slider__arrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity .3s ease;
+}
+
+.slider__arrow:hover { opacity: .7; }
+
+.arrow-head { font-size: 20px; line-height: 1; color: #ffffff; }
+
+.arrow-line {
+    width: 56px;
+    height: 1px;
+    background: #ffffff;
+}
+
+.slider__dots { display: flex; gap: 12px; }
+
+.slider__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #3a3a3a;
+    cursor: pointer;
+    padding: 0;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.slider__dot:hover { background: #555; }
+
+.slider__dot--active {
+    background: #ffffff;
+    transform: scale(1.2);
+}
+
+.slider__media { width: 100%; }
+
+.slider__image {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+    display: block;
+    transition: opacity .4s ease;
+    box-shadow: none;
+}
+
+.slider__image--fading { opacity: .25; }
+
+/* ===== Адаптив ===== */
+@media (max-width: 820px) {
+    .slider__grid { grid-template-columns: 1fr; gap: 36px; }
+    .slider__links { justify-content: flex-start; }
+    .slider__controls { justify-content: center; }
+    .slider__info { max-width: 100%; }
+}
